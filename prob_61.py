@@ -90,4 +90,6 @@ for i in permutations("tspheo"):
 # find the ones that are truly cyclical (beginning and end match)
 cycles = [chain for sl in results for chain in sl if chain[0] // 100 == chain[-1] % 100]
 # sum it
+
+print(cycles[0])
 print(reduce(lambda x, y: x + y, cycles[0]))
