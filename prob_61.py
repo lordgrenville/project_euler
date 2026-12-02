@@ -9,7 +9,7 @@
 
 from functools import reduce
 from itertools import permutations, product
-from helpers import get_num_digits
+from helpers import get_n_digit, get_num_digits
 
 triangles   = lambda n: n * (n + 1) / 2
 squares     = lambda n: n**2
@@ -19,32 +19,16 @@ heptagonals = lambda n: n * (5 * n - 3) / 2
 octagonals  = lambda n: n * (3 * n - 2)
 
 
-def get_four_digit(func):
-    n = 1
-    li = []
-    res = func(n)
-    num_dig = get_num_digits(res)
-    while num_dig < 5:
-        n += 1
-        res = func(n)
-        num_dig = get_num_digits(res)
-        if get_num_digits(res) < 4:
-            continue
-        if get_num_digits(res) > 4:
-            return li
-        li.append(int(res))
-
-
-t, s, p, h, e, o = [get_four_digit(f) for f in [triangles, squares, pentagons, hexagonals, heptagonals, octagonals]]
+t, s, p, h, e, o = [get_n_digit(f, 4) for f in [triangles, squares, pentagons, hexagonals, heptagonals, octagonals]]
 shape_map = {"t": t, "s": s, "p": p, "h": h, "e": e, "o": o}
 
 
 def check_cyclical(a: int, b: int) -> int | None:
-    '''
+    """
     Take in a pair of four-digit numbers, split them into a1, a2, b1, b2
     If any are less than 10, reject since can't be cyclical
-    Return 1 or 2 if they are cyclical, depending on order. Otherwise None 
-    '''
+    Return 1 or 2 if they are cyclical, depending on order. Otherwise None
+    """
     a_1, a_2, b_1, b_2 = a // 100, a % 100, b // 100, b % 100
     if any([x < 10 for x in [a_1, a_2, b_1, b_2]]):
         return None
@@ -55,11 +39,11 @@ def check_cyclical(a: int, b: int) -> int | None:
 
 
 def process_chain(*args):
-    '''
+    """
     Take in an arbitrary number of shape-lists (we need 6) and get cyclical chains
     This does *not* check that beginning and end match - I just did that at the end
     (no reason not to, would be neater to do it here, just couldn't be bothered)
-    '''
+    """
     if len(args) < 3:
         raise Exception("Needs at least three list inputs")
     chains = []
