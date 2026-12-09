@@ -85,3 +85,19 @@ def get_n_digit(func, p=4):
         if get_num_digits(res) > p:
             return li
         li.append(int(res))
+
+
+def prime_generator():
+    # lazy prime generator
+    primes = []
+    n = 1
+    while True:
+        n += 1
+        is_prime = True
+        for p in primes:
+            if n % p == 0:
+                is_prime = False
+                break
+        if is_prime:
+            primes.append(n)
+            yield n
