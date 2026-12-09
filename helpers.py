@@ -69,6 +69,7 @@ def fast_primes_below_n(n: int) -> List[int]:
         pi[i] = c
     return pi
 
+
 def get_n_digit(func, p=4):
     # get all numbers producted by func with exactly p digits
     n = 1

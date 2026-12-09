@@ -20,7 +20,12 @@ num_pairs = [
 ]
 
 
-def get_pair_order(pair):
+def get_pair_shift(pair):
+    """
+    Returns an integer showing the shift in an anagram pair
+    eg for (TRACE, CRATE), maps TRACE to 12345 and returns 42315 (CRATE)
+    Works for number-anagrams as well
+    """
     assert len(pair) == 2
     a, b = pair
     if isinstance(a, int):
@@ -31,9 +36,9 @@ def get_pair_order(pair):
 
 # just did one length at a time, working down till i got to fives
 fives = [p for p in all_words if len(p[0]) == 5]
-orders = [get_pair_order(p) for p in fives]
+orders = [get_pair_shift(p) for p in fives]
 
 for pair in num_pairs:
-    order = get_pair_order(pair)
-    if get_pair_order(pair) in orders:
+    order = get_pair_shift(pair)
+    if get_pair_shift(pair) in orders:
         print(pair)
