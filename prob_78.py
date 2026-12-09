@@ -5,6 +5,7 @@
 # But p(0) = 1 and p(n) is 0 for any n < 0, so you only need to look at the gen pen smaller than or equal to n
 #
 # Would have been nice to have an infinite lazy list of gen pens like in Haskell, but I just generated first 1k
+# https://en.wikipedia.org/wiki/Pentagonal_number_theorem#Relation_with_partitions
 
 pentagonals = lambda n: n * (3 * n - 1) // 2
 
